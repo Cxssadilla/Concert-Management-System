@@ -1,0 +1,112 @@
+@startuml Concert_Management
+skinparam classAttributeIconSize 0
+
+class Artist {
+    - name: String
+    - genre: String
+    - performanceTime: String
+    + getName(): String
+    + getGenre(): String
+    + getPerformanceTime(): String
+}
+note right of Artist
+Displays the singer at the concert
+Includes the name, genre, and the performance time
+endnote
+
+class Venue {
+    - name: String
+    - size: int
+    -location: String
+    + getName(): String
+    + getSize(): int
+    + getLocation(): String
+}
+note right of Venue
+Describes the location od the concert
+Includes the name, capacity of the venue, and the city
+endnote
+
+class Concert {
+    - eventName: String
+    - date: String
+    - venue: Venue
+    - artist: Artist
+    - availableTickets: int
+    + getEventName(): String
+    + getDate(): String
+    + getVenue(): Venue
+    + getArtist(): Artist
+    + getAvailableTickets(): int
+    + reserveTicket(): boolean
+    + cancelTicket(): void
+}
+note right of Concert
+Displays the event of the concert
+Connects the artist with the venue, and it
+gives the status of the tickets that are available
+endnote
+
+class Ticket {
+    - ticketId: int
+    - concert: Concert
+    - status: String
+    + getTicketId(): int
+    + getConcert(): Concert
+    + getStatus(): String
+    + cancel(): void
+}
+note right of Ticket
+Displays the reservation for the concert
+Includes the tracking status and the ticket ID
+endnote
+
+class User {
+    - username: String
+    - role: String
+    - contactInfo: String
+    + getUsername(): String
+    + getRole(): String
+    + getContactInfo(): String
+}
+note right of User
+It stores the info of the user including the 
+role (organizer or attendee)
+endnote
+
+class ConcertManager {
+    - concerts: List<Concert>
+    - tickets: List<Ticket>
+    - currentUser: User
+    + run(): void
+    + addSampleData(): void
+    + login(): void
+    + viewConcerts(): void
+    + reserveTicket(): void
+    + cancelTicket(): void
+    + viewAllTickets(): void
+    + addNewEvent(): void
+    + assignArtist(): void
+}
+note right of ConcertManager
+Manages all of the concert information
+Handles the user login, reservations. and
+creating the events
+endnote
+
+class Main {
+    + main(args: String[]): void
+}
+note right of Main
+Starting point of using the concert management system
+endnote
+
+Concert --> Artist
+Concert --> Venue
+Ticket --> Concert
+ConcertManager --> Concert
+ConcertManager --> Ticket
+ConcertManager --> User
+Main --> ConcertManager
+
+@enduml
